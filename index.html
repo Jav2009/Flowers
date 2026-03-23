@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Jardín Infinito para Dayana</title>
+    <style>
+        /* Estilo base, fondo negro y sin barras de desplazamiento */
+        body { margin: 0; background: #000; overflow: hidden; font-family: 'Arial', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; text-align: center; }
+        
+        /* Efecto de fondo de galaxia con movimiento suave */
+        #galaxy { position: absolute; width: 100%; height: 100%; background: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px); background-size: 150px 150px; z-index: 0; opacity: 0.3; animation: galaxyDrift 30s linear infinite; }
+        @keyframes galaxyDrift { from { background-position: 0 0; } to { background-position: 300px 300px; } }
+
+        /* Contenedor principal de la espiral */
+        #garden-container { position: absolute; width: 100%; height: 100%; z-index: 1; display: none; overflow: hidden; }
+        .title-overlay { position: absolute; top: 15px; width: 100%; font-size: 18px; color: #ffeb3b; text-shadow: 0 0 10px #ffeb3b; z-index: 2; font-weight: bold; }
+        .phrase-overlay { position: absolute; bottom: 30px; width: 100%; font-size: 14px; color: #ffeb3b; text-shadow: 0 0 10px #ffeb3b; z-index: 2; font-weight: bold; }
+
+        /* Pantalla de inicio con la rosa brillante */
+        .main-container { text-align: center; z-index: 3; }
+        h1 { color: #f48fb1; text-shadow: 0 0 15px #f06292; font-size: 24px; margin-bottom: 20px; }
+        .rose-btn { width: 120px; cursor: pointer; animation: pulse 2.5s infinite; filter: drop-shadow(0 0 15px #f48fb1); }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        
+        /* Estilo para cada rosa en la espiral */
+        .flower-item { position: absolute; text-align: center; transform: translate(-50%, -50%); transform-origin: center center; }
+        .flower-item img { width: 45px; height: auto; border-radius: 50%; /* Opcional, para redondear */ filter: drop-shadow(0 0 8px rgba(255,255,255,0.7)); }
+        .flower-text { color: white; font-size: 10px; margin-top: 5px; text-shadow: 0 0 5px #000; background: rgba(0,0,0,0.6); padding: 3px 6px; border-radius: 6px; font-weight: bold; white-space: nowrap; }
+
+        /* Animación de espiral inspirada en TikTok */
+        @keyframes spiralGrow { from { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; } to { transform: translate(-50%, -50%) scale(1) rotate(1080deg); /* 3 vueltas completas */ opacity: 1; } }
+        
+        /* Animación suave y flotante para cada rosa */
+        @keyframes gentleFloat { from { transform: translate(-50%, -50%) translate(0, 0); } to { transform: translate(-50%, -50%) translate(10px, -15px); } }
+    </style>
+</head>
+<body>
+    <div id="galaxy"></div>
+    
+    <div class="main-container" id="start-screen">
+        <h1>Para Dayana ❤️</h1>
+        <img src="https://www.pngmart.com/files/1/Red-Rose-PNG-Transparent-Image.png" class="rose-btn" onclick="openGarden()">
+        <p style="color: #f48fb1; margin-top: 20px; font-weight: bold;">Toca para iniciar</p>
+    </div>
+
+    <div id="garden-container">
+        <div class="title-overlay">✨ Feliz día de las Rosas ✨</div>
+        <div class="phrase-overlay">Para ti, Dayana, con todo mi amor 💖</div>
+    </div>
+
+    <script>
+        // Enlaces directos a Rosas PNG Transparentes (Rojas, Rosas, Variadas)
+        const roseImgs = [
+            "https://www.pngmart.com/files/1/Red-Rose-PNG-Transparent-Image.png",
+            "https://www.pngmart.com/files/21/Pink-Rose-PNG-Transparent.png",
+            "https://www.pngmart.com/files/1/Beautiful-Roses-PNG-Photos.png", // Un ramito
+            "https://www.pngmart.com/files/1/Beautiful-Pink-Rose-PNG-Image.png"
+        ];
+        
+        // Frases para Dayana
+        const messages = [
+            "Eres única", "TQM Dayana", "Mi prioridad", "Pura alegría", 
+            "Me encantas", "Siempre juntos", "Brillas mucho", "Todo para mí",
+            "Eres mi rosa", "Mi niña linda", "Gracias por existir", "Eres luz"
+        ];
+
+        function openGarden() {
+            // Ocultar pantalla de inicio
+            document.getElementById('start-screen').style.display = 'none';
+            // Mostrar jardín
+            const container = document.getElementById('garden-container');
+            container.style.display = 'block';
+
+            const totalFlowers = 40; // Más flores para crear una espiral densa
+            const spiralTurns = 3; // Cuántas vueltas dará la espiral
+            const center = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+            const maxRadius = Math.min(center.x, center.y) * 0.9; // Ajustar radio al tamaño de pantalla
+
+            for (let i = 0; i < totalFlowers; i++) {
+                // Calcular posición en espiral usando trigonometría básica (coordenadas polares)
+                const ratio = i / totalFlowers;
+                const angle = ratio * spiralTurns * 2 * Math.PI; // Ángulo total
+                const radius = ratio * maxRadius; // Radio que crece con la flor
+
+                const x = center.x + Math.cos(angle) * radius;
+                const y = center.y + Math.sin(angle) * radius;
+
+                // Crear contenedor para flor y texto
+                const item = document.createElement('div');
+                item.className = 'flower-item';
+                item.style.left = `${x}px`;
+                item.style.top = `${y}px`;
+                item.style.animation = `spiralGrow 2.5s ease-out, gentleFloat 4s infinite alternate ease-in-out`;
+                item.style.animationDelay = `${ratio * 1.5}s`; // Retraso para efecto multiplicador
+                
+                // Imagen de la rosa
+                const img = document.createElement('img');
+                img.src = roseImgs[Math.floor(Math.random() * roseImgs.length)];
+                img.alt = "Rosa";
+                
+                // Texto con frase
+                const txt = document.createElement('div');
+                txt.className = 'flower-text';
+                txt.innerText = messages[Math.floor(Math.random() * messages.length)];
+                
+                // Armar y añadir al contenedor
+                item.appendChild(img);
+                item.appendChild(txt);
+                container.appendChild(item);
+            }
+        }
+    </script>
+</body>
+</html>
+
